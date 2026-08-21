@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Enterprise Sales Dashboard
 
-## Getting Started
+A highly polished, production-ready Sales Dashboard built for a competitive frontend engineering assessment. The application fetches, filters, and visualizes comprehensive sales data across multiple years using a scalable modern architecture.
 
-First, run the development server:
+## 🚀 Tech Stack
+
+- **Framework:** Next.js 15 (App Router)
+- **Language:** TypeScript (Strict Mode)
+- **Styling:** Tailwind CSS (with clsx and tailwind-merge)
+- **Charting:** Recharts
+- **Icons:** Lucide React
+
+## 🏗️ Architecture: Atomic Design Principle
+
+The project rigorously follows the Atomic Design methodology, ensuring components are modular, reusable, and maintainable.
+
+- **`types/`**: Global TypeScript interfaces (`SalesData`) serving as the source of truth for API responses and component props.
+- **`components/atoms/`**: The smallest building blocks.
+  - `Button.tsx`: A flexible, variant-based button component.
+  - `Input.tsx`: A robust input component supporting validation states and labels.
+- **`components/molecules/`**: Combinations of atoms.
+  - `ChartControls.tsx`: Combines `Button` atoms into a toggle group and an `Input` atom for threshold filtering.
+- **`components/organisms/`**: Complex UI sections composing molecules and atoms.
+  - `SalesChart.tsx`: The primary visualization engine built with Recharts, handling dynamic chart rendering based on props.
+- **`components/templates/`**: Page-level structures.
+  - `DashboardLayout.tsx`: The primary wrapper establishing the header, main content area, and footer grid.
+
+## ✨ Implemented Enhancements (The "Kaggle" Requirement)
+
+1. **API Integration (`app/api/sales/route.ts`)**: Serves realistic mock sales data (Years 2022-2024). Includes a simulated network delay to demonstrate loading states gracefully.
+2. **Custom Threshold Filter**: Users can enter a numerical value to dynamically filter out data points where sales fall below the threshold.
+3. **Dynamic Chart Toggling**: A seamless UI to switch the visualization between Bar, Line, and Pie charts without re-fetching data.
+4. **Robust Error & Loading States**: Enterprise-grade UI feedback mechanisms when the API is resolving or fails.
+
+## ⚙️ Setup Instructions
+
+Ensure you have Node.js 18+ installed on your local machine.
 
 ```bash
+# 1. Install dependencies
+npm install
+
+# 2. Run the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open [http://localhost:3000](http://localhost:3000) with your browser to interact with the dashboard.
