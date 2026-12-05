@@ -1,12 +1,12 @@
 # Enterprise Sales Dashboard
 
-A highly polished, production-ready Sales Dashboard built for a competitive frontend engineering assessment. The application fetches, filters, and visualizes comprehensive sales data across multiple years using a scalable modern architecture.
+A sales dashboard built for a frontend engineering assessment. It fetches monthly sales data from a Next.js API route and shows it as a bar, line or pie chart, with a threshold filter. The UI follows the Atomic Design pattern.
 
 ## 🚀 Tech Stack
 
-- **Framework:** Next.js 15 (App Router)
+- **Framework:** Next.js 15 (App Router) with React 19
 - **Language:** TypeScript (Strict Mode)
-- **Styling:** Tailwind CSS (with clsx and tailwind-merge)
+- **Styling:** Tailwind CSS 4 (with clsx and tailwind-merge)
 - **Charting:** Recharts
 - **Icons:** Lucide React
 
@@ -25,16 +25,16 @@ The project rigorously follows the Atomic Design methodology, ensuring component
 - **`components/templates/`**: Page-level structures.
   - `DashboardLayout.tsx`: The primary wrapper establishing the header, main content area, and footer grid.
 
-## ✨ Implemented Enhancements (The "Kaggle" Requirement)
+## ✨ Features
 
-1. **API Integration (`app/api/sales/route.ts`)**: Serves realistic mock sales data (Years 2022-2024). Includes a simulated network delay to demonstrate loading states gracefully.
-2. **Custom Threshold Filter**: Users can enter a numerical value to dynamically filter out data points where sales fall below the threshold.
-3. **Dynamic Chart Toggling**: A seamless UI to switch the visualization between Bar, Line, and Pie charts without re-fetching data.
-4. **Robust Error & Loading States**: Enterprise-grade UI feedback mechanisms when the API is resolving or fails.
+1. **Mock sales API (`app/api/sales/route.ts`)**: `GET /api/sales` returns monthly `sales` and `revenue` figures for 2022–2024. The values are randomly generated on each request, and a 500 ms delay simulates network latency so the loading state shows.
+2. **Sales threshold filter**: enter a number to hide every month whose sales fall below it. A message is shown when nothing matches.
+3. **Chart type toggle**: switch between Bar, Line and Pie charts without re-fetching data.
+4. **Loading and error states** while the API request is pending or if it fails.
 
 ## ⚙️ Setup Instructions
 
-Ensure you have Node.js 18+ installed on your local machine.
+Requires Node.js 18.18 or later (`.node-version` pins Node 20, which is used for the Render deployment).
 
 ```bash
 # 1. Install dependencies
@@ -45,3 +45,11 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to interact with the dashboard.
+
+Other scripts:
+
+```bash
+npm run build   # production build
+npm start       # serve the production build
+npm run lint    # ESLint
+```
